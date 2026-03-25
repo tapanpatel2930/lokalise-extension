@@ -1,0 +1,76 @@
+{
+  "name": "lokalise-i18n",
+  "displayName": "Lokalise i18n",
+  "description": "Hover i18next keys against Lokalise and edit translations in a webview.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact",
+    "onCommand:lokalise.setApiToken",
+    "onCommand:lokalise.editTranslations",
+    "onCommand:lokalise.showOutput"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "lokalise.setApiToken",
+        "title": "Lokalise: Set API Token"
+      },
+      {
+        "command": "lokalise.editTranslations",
+        "title": "Lokalise: Edit Translations"
+      },
+      {
+        "command": "lokalise.showOutput",
+        "title": "Lokalise: Show Output"
+      }
+    ],
+    "configuration": {
+      "title": "Lokalise",
+      "properties": {
+        "lokalise.projectId": {
+          "type": "string",
+          "default": "",
+          "description": "Lokalise project ID (numeric or string id from the project URL)."
+        },
+        "lokalise.branch": {
+          "type": "string",
+          "default": "",
+          "description": "Optional branch name. When set, API path uses projects/{id}:{branch}. Requires branching on the project."
+        },
+        "lokalise.defaultPlatforms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": ["web"],
+          "description": "Platforms sent when creating new keys (e.g. web, ios, android)."
+        },
+        "lokalise.cacheTtlMs": {
+          "type": "number",
+          "default": 60000,
+          "minimum": 0,
+          "description": "TTL in milliseconds for in-memory key lookup cache (0 disables cache)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.3"
+  }
+}
